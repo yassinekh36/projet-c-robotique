@@ -1,7 +1,6 @@
 #include "commande.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 
 /* Tâche 2 — Deux files chaînées */
@@ -186,11 +185,17 @@ int executer_commandes(File *normales, File *urgentes, FILE *journal,
     return 1;
 }
 
-int main(int argc, char *argv[])
+int main(void)
 {
-    int mode_demo = argc == 2 && strcmp(argv[1], "--demo") == 0;
-    if (argc > 1 && !mode_demo) {
-        fprintf(stderr, "Utilisation : %s [--demo]\n", argv[0]);
+    int mode_demo;
+
+    printf("0 - Mode aleatoire\n");
+    printf("1 - Mode demonstration\n");
+    printf("Votre choix : ");
+
+    if (scanf("%d", &mode_demo) != 1 ||
+        (mode_demo != 0 && mode_demo != 1)) {
+        fprintf(stderr, "Choix invalide.\n");
         return EXIT_FAILURE;
     }
 
